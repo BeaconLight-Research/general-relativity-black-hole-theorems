@@ -1,10 +1,10 @@
-# Certified General Relativity: Six Black-Hole Pillars and Eight Cross-Theorem Fusions
+# Certified General Relativity: Six Black-Hole Pillars and Nine Cross-Theorem Fusions
 
 **Author:** Drew Garman (BeaconLight Research / iDirectShips Consulting)
 
-This repository collects fourteen self-contained, Zenodo-archived mathematical relativity manuscripts together with their exact-arithmetic verification scripts and Lean 4.33.1 formalizations. Six manuscripts address core stability, censorship, no-hair, and quasi-local mass problems for classical black-hole spacetimes; eight cross-theorem fusions combine their barriers, variational constructions, and dyadic-interval spectral enclosures across charge, rotation, cosmological constant, spin weights, and higher dimensions.
+This repository collects fifteen self-contained, Zenodo-archived mathematical relativity manuscripts together with their exact-arithmetic verification scripts and Lean 4.33.1 formalizations. Six manuscripts address core stability, censorship, no-hair, and quasi-local mass problems for classical black-hole spacetimes; nine cross-theorem fusions combine their barriers, variational constructions, and dyadic-interval spectral enclosures across charge, rotation, cosmological constant, spin weights, and higher dimensions.
 
-Every analytical and algebraic claim in this repository is checked by exact integer/rational or dyadic-interval arithmetic (no floating-point sampling or heuristic root-finding in the proof certificates). Ten of the fourteen Python verifiers depend only on the Python standard library (`python3 -I -S`); three use exact rational algebra via SymPy (`python3 -B`); one (`06-bartnik-dipole-mass`) pairs exact rational algebra with a NumPy RK4 evolution check (`python3 -B`); and seven include Lean 4.33.1 formalizations (`0 sorry`, standard axioms `{propext, Classical.choice, Quot.sound}`).
+Every analytical and algebraic claim in this repository is checked by exact integer/rational or dyadic-interval arithmetic (no floating-point sampling or heuristic root-finding in the proof certificates). Eleven of the fifteen Python verifiers depend only on the Python standard library (`python3 -I -S`); three use exact rational algebra via SymPy (`python3 -B`); one (`06-bartnik-dipole-mass`) pairs exact rational algebra with a NumPy RK4 evolution check (`python3 -B`); and eight include Lean 4.33.1 formalizations (`0 sorry`, standard axioms `{propext, Classical.choice, Quot.sound}`).
 
 ---
 
@@ -27,21 +27,22 @@ Ordered from fastest to audit up to full multi-module Lean 4 + dyadic-interval e
 | 10 | [KNdS $\beta=1/2$ Dipole Crossing](fusions/10-knds-scc-dipole-crossing/) | High | Unique transmitted dipole crossing ($2^{-26}$); full higher-spin gap open | Lean 4.33.1 (`0 sorry · 0 native_decide`) + `python3 -I -S` (`--alt`, `--mutate`) | ~35 min | [24683510](https://doi.org/10.5281/zenodo.24683510) |
 | 13 | [RNdS Spin-$s$ QNM Ordering ($\ell=2$)](fusions/13-rnds-spin-hierarchy/) | High | Strict hierarchy $1/2 < \beta_S < \beta_{\Phi_+} < \beta_{\Phi_-}$ ($\Delta \ge 0.4704$); global gap open | Lean 4.33.1 (11 thms, `0 sorry · 0 native_decide`) + `python3 -I -S` (`--alt`, `--mutate`) | ~35 min | [24694512](https://doi.org/10.5281/zenodo.24694512) |
 | 14 | [Rotating KdS Spin-$s$ Hierarchy & Zeeman Split](fusions/14-kds-spin-hierarchy/) | High | Coupled 16-mode $(\lambda, \omega)$ isolation ($s \in \{0,\pm 1,\pm 2\}$), STU typo fix, strict ordering & split $[4194047, 4196609]/2^{48}$ | Lean 4.33.1 (20 thms, `0 sorry · 0 native_decide`) + `python3 -I -S` (`--alt`, `--mutate`) | ~40 min | [24695236](https://doi.org/10.5281/zenodo.24695236) |
+| 15 | [RNdS Coupled $\Phi_\pm$ QNMs & SCC ($\ell=2,3,4$)](fusions/15-rnds-electromagnetic-gravitational-scc/) | High | 36 transmitted modes across 3 charge slices, Slice B $\beta=1/2$ window ($\beta_S < 1/2 < \beta_{\Phi_+} < \beta_{\Phi_-}$), $\ell=2$ overtone inversion, $10^{-5}$ de Sitter ladder | Lean 4.33.1 (11 thms, `0 sorry · 0 native_decide`) + `python3 -I -S` (`--alt`, `--mutate`) | ~40 min | Pending |
 | 1 | [Kerr Spin-2 Teukolsky $b_*$](pillars/01-kerr-spin2-bstar/) | Very High | Uniform enclosure $150.5725059 < b_* < 150.5725061$ | 13 Lean 4.33.1 modules (`0 sorry`) + Python + C++17 | ~45 min | [24669305](https://doi.org/10.5281/zenodo.24669305) |
 
 ---
 
 ## Quick Verification
 
-Run all fourteen Python verifiers from the repository root:
+Run all fifteen Python verifiers from the repository root:
 
 ```bash
 bash verify_all.sh
 ```
 
-- **Pure stdlib verifiers** (`03`, `05`, `07`, `08`, `09`, `10`, `11`, `12`, `13`, `14`) execute under `python3 -I -S` (isolated mode, no site-packages).
+- **Pure stdlib verifiers** (`03`, `05`, `07`, `08`, `09`, `10`, `11`, `12`, `13`, `14`, `15`) execute under `python3 -I -S` (isolated mode, no site-packages).
 - **Exact symbolic / numerical-check verifiers** (`01`, `02`, `04`, `06`) execute under `python3 -B` and require `sympy` (`01`, `02`, `04`; tested with SymPy 1.14.0) or `numpy` (`06`).
-- **Optional Lean 4.33.1 & C++17 checks:** see `pillars/01-kerr-spin2-bstar/verification/check_verifiers.sh`, `pillars/01-kerr-spin2-bstar/verification/check_lean.sh`, `pillars/02-penrose-charged-multi-horizon/AUDIT_BUNDLE.md`, `pillars/03-scc-rnds-qnm/AUDIT_BUNDLE.md`, `fusions/10-knds-scc-dipole-crossing/VERIFY.md`, `fusions/11-5d-charged-bartnik/VERIFY.md`, `fusions/12-nd-charged-penrose/VERIFY.md`, `fusions/13-rnds-spin-hierarchy/VERIFY.md`, and `fusions/14-kds-spin-hierarchy/VERIFY.md`.
+- **Optional Lean 4.33.1 & C++17 checks:** see `pillars/01-kerr-spin2-bstar/verification/check_verifiers.sh`, `pillars/01-kerr-spin2-bstar/verification/check_lean.sh`, `pillars/02-penrose-charged-multi-horizon/AUDIT_BUNDLE.md`, `pillars/03-scc-rnds-qnm/AUDIT_BUNDLE.md`, `fusions/10-knds-scc-dipole-crossing/VERIFY.md`, `fusions/11-5d-charged-bartnik/VERIFY.md`, `fusions/12-nd-charged-penrose/VERIFY.md`, `fusions/13-rnds-spin-hierarchy/VERIFY.md`, `fusions/14-kds-spin-hierarchy/VERIFY.md`, and `fusions/15-rnds-electromagnetic-gravitational-scc/VERIFY.md`.
 
 ---
 
@@ -58,7 +59,7 @@ bash verify_all.sh
 
 ---
 
-## The Eight Cross-Theorem Fusions
+## The Nine Cross-Theorem Fusions
 
 | # | Fusion | Interlocks | Certified Result | Zenodo DOI | 1-Line Verification |
 |---|---|---|---|---|---|
@@ -70,6 +71,7 @@ bash verify_all.sh
 | 12 | [Higher-Dimensional Multi-Horizon Charged Penrose](fusions/12-nd-charged-penrose/) | Extends Pillar #2 to $n \ge 3$ | Exact sharp multi-horizon constant $b_{N,n} = (2s-1)/s^2$ ($s = N^{1/(n-1)}$), $n$-independent conformal ODE $\psi'' = -k\psi^{-3}$, exact saturation gap $(s-1)(1-h^2)$, strict monotonicity in $N$ and $n$, and exact rational $N=2$ counterexample witnesses in 4D, 5D ($m=17503/15200$, margin $37/3800$), and 6D ($m=8371/7600$, margin $27/7600$) (`Challenge/Basic.lean`: Lean 4.33.1, 13 theorems, `0 sorry · 0 native_decide`). | [10.5281/zenodo.24693536](https://doi.org/10.5281/zenodo.24693536) | `python3 -I -S fusions/12-nd-charged-penrose/verify_nd_charged_penrose.py` |
 | 13 | [Purely Damped Spin-$s$ Modes of RNdS ($\ell=2$ Hierarchy)](fusions/13-rnds-spin-hierarchy/) | Extends Pillar #3 to coupled $\Phi_\pm$ | Exact $2^{-120}$ interval isolation of neutral scalar and Kodama–Ishibashi gravito-electromagnetic ($\Phi_+, \Phi_-$) $\ell=2$ purely damped modes with nonzero Cauchy-horizon transmission $\mathcal{J}$ and strict hierarchy $1/2 < \beta_S < \beta_{\Phi_+} < \beta_{\Phi_-}$ ($\beta_{\Phi_+} - \beta_S \ge 0.470483 > 2/5$, `Challenge/Basic.lean`: Lean 4.33.1, 11 theorems, `0 sorry · 0 native_decide`). | [10.5281/zenodo.24694512](https://doi.org/10.5281/zenodo.24694512) | `python3 -I -S fusions/13-rnds-spin-hierarchy/verify_gr12_spin_qnm.py` |
 | 14 | [Coupled Spin-Weight QNMs on Rotating KdS](fusions/14-kds-spin-hierarchy/) | Extends Fusion #9 to $s \in \{0, \pm 1, \pm 2\}$ | Coupled inner-angular/outer-radial Rouché isolation of 16 modes ($\ell \le 2$, $m = \pm 1$) on slow-rotation near-Nariai KdS boxes (`--alt` verified), uniform Zeeman split $[4194047, 4196609]/2^{48}$, strict real-frequency hierarchy $\operatorname{Re}\omega(\ell=1) < \operatorname{Re}\omega(\ell=2, |s|=2) < \operatorname{Re}\omega(\ell=2, s \in \{0,\pm 1\})$, Suzuki–Takasugi–Umetsu Eq. (3.1) sign erratum fix, and 20 Lean 4.33.1 theorems (`0 sorry · 0 native_decide`). | [10.5281/zenodo.24695236](https://doi.org/10.5281/zenodo.24695236) | `python3 -I -S fusions/14-kds-spin-hierarchy/verify_gr14_kds_spin.py` |
+| 15 | [RNdS Coupled $\Phi_\pm$ Purely Damped QNMs & SCC](fusions/15-rnds-electromagnetic-gravitational-scc/) | Extends Pillar #3 & Fusion #13 to $\ell \in \{2,3,4\}$ across 3 slices | Exact $2^{-120}$ Frobenius/Taylor-chart isolation of 36 transmitted purely damped modes ($\{S, \Phi_+, \Phi_-\} \times \{\ell=2,3,4\text{ fundamental}; \ell=2\text{ window}\}$) on three near-extremal RNdS slices ($r_- \in \{3/4, 13/16, 57/64\}$, `--alt` verified, 26/26 `--mutate` rejected), strict fundamental hierarchy $\beta_S < \beta_{\Phi_+} < \beta_{\Phi_-}$, explicit Slice B $\beta = 1/2$ window ($\beta_S(\ell=2) < 1/2 < \beta_{\Phi_+}(\ell=2)$), $\ell=2$ overtone inversion, charge monotonicity, $10^{-5}$ de Sitter ladder, and 11 Lean 4.33.1 theorems (`0 sorry · 0 native_decide`). | Pending | `python3 -I -S fusions/15-rnds-electromagnetic-gravitational-scc/verify_gr15_rnds_phi.py` |
 
 ---
 
@@ -109,7 +111,8 @@ einstein-gr-pillars/
     ├── 11-5d-charged-bartnik/
     ├── 12-nd-charged-penrose/
     ├── 13-rnds-spin-hierarchy/
-    └── 14-kds-spin-hierarchy/
+    ├── 14-kds-spin-hierarchy/
+    └── 15-rnds-electromagnetic-gravitational-scc/
 ```
 
 Each subdirectory is self-contained and includes its LaTeX source (`paper.tex` or `main.tex`), compiled PDF, verification script(s), SHA-256 manifest (`VERIFY.md` or `AUDIT_BUNDLE.md`), and any accompanying Lean 4 modules.

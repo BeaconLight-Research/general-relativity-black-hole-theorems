@@ -50,7 +50,7 @@ run_check "04-wcc-sorce-wald-kerr-newman"    "sympy"  "pillars/04-wcc-sorce-wald
 run_check "05-nohair-sds-quadrupole-qnm"     "stdlib" "pillars/05-nohair-sds-quadrupole-qnm"     "verify_nohair.py"
 run_check "06-bartnik-dipole-mass"           "numpy"  "pillars/06-bartnik-dipole-mass"           "verify_bartnik.py"
 
-# 8 Cross-Theorem Fusions
+# 9 Cross-Theorem Fusions
 run_check "07-charged-bartnik-dipole"        "stdlib" "fusions/07-charged-bartnik-dipole"        "verify_charged_bartnik.py"
 run_check "08-myers-perry-5d-wcc"            "stdlib" "fusions/08-myers-perry-5d-wcc"            "verify_wcc_higher.py"
 run_check "09-kerr-de-sitter-dipole-qnm"     "stdlib" "fusions/09-kerr-de-sitter-dipole-qnm"     "verify_kerr_ds.py"
@@ -59,6 +59,7 @@ run_check "11-5d-charged-bartnik"            "stdlib" "fusions/11-5d-charged-bar
 run_check "12-nd-charged-penrose"            "stdlib" "fusions/12-nd-charged-penrose"            "verify_nd_charged_penrose.py"
 run_check "13-rnds-spin-hierarchy"           "stdlib" "fusions/13-rnds-spin-hierarchy"           "verify_gr12_spin_qnm.py"
 run_check "14-kds-spin-hierarchy"            "stdlib" "fusions/14-kds-spin-hierarchy"            "verify_gr14_kds_spin.py"
+run_check "15-rnds-em-grav-scc"              "stdlib" "fusions/15-rnds-electromagnetic-gravitational-scc" "verify_gr15_rnds_phi.py"
 
 printf "\nSummary: %d/%d verifiers passed.\n" "$((total - failures))" "$total"
 if (( failures > 0 )); then
