@@ -116,3 +116,30 @@ einstein-gr-pillars/
 ```
 
 Each subdirectory is self-contained and includes its LaTeX source (`paper.tex` or `main.tex`), compiled PDF, verification script(s), SHA-256 manifest (`VERIFY.md` or `AUDIT_BUNDLE.md`), and any accompanying Lean 4 modules.
+
+---
+
+## Quick Facts & Verification
+
+| Field | Value |
+|---|---|
+| **MSC2020** | `83C57` (Black holes), `83C75` (Space-time singularities, cosmic censorship), `83C05` (Einstein's equations), `34L15` (Eigenvalue estimation), `68V20` (Formalization of mathematics) |
+| **Scope of Collection** | 15 Zenodo-archived manuscripts (6 core pillars + 9 cross-theorem fusions): Kerr spin-2 Teukolsky–Starobinsky infimum ($150.5725059 < b_* < 150.5725061$), multi-horizon charged Penrose inequality ($b_{N,n} = (2s-1)/s^2$, $n \ge 3$), Sorce–Wald WCC (4D Kerr–Newman & 5D Myers–Perry), Bartnik quasi-local mass sandwiches (4D & 5D), and dyadic-interval QNM enclosures for SdS, RNdS, KdS, and KNdS Strong Cosmic Censorship |
+| **Scope Boundaries** | Per-mode QNM enclosures certify isolated modes on explicit closed parameter boxes (global spectral gap remains open where noted); Bartnik upper bounds state explicit analytic hypotheses `(U1)/(U2)/(L1)`; Lean 4 Kerr module parameterizes 4 textbook Sturm–Liouville interface hypotheses in `AngularSpectrum` |
+| **Formal & Exact Verification** | 11 pure-stdlib `python3 -I -S` verifiers, 4 exact SymPy/NumPy verifiers (`python3 -B`), and 8 Lean 4.33.1 formalizations (`0 sorry`, `0 native_decide`, standard axioms `{propext, Classical.choice, Quot.sound}`) |
+| **One-Command Check** | `bash verify_all.sh` |
+
+---
+
+## For Mathematicians & Referees — Independent Validation
+
+Independent verification, physical/analytic hypothesis audits, and counterexample reports are welcomed.
+
+- **Report issues or counterexamples:** Open a [GitHub Issue](https://github.com/idirectships/general-relativity-black-hole-theorems/issues) or email **Drew Garman** at `dru@drewgarman.dev`.
+- **2027 Lean 4 Preprints Hub:** [idirectships/beaconlight-lean4-preprints-2027](https://github.com/idirectships/beaconlight-lean4-preprints-2027)
+- **Sibling Mathematical Repositories:**
+  - [idirectships/solved-conjectures](https://github.com/idirectships/solved-conjectures) — Archival monorepo across 51 open-problem bundles
+  - [idirectships/alan-lew-conjecture-1-5](https://github.com/idirectships/alan-lew-conjecture-1-5) — Alan Lew's Conjecture 1.5 (Lean 4.33.1 + 12 exact certificates)
+  - [idirectships/erdos-170-19-610-certified-proofs](https://github.com/idirectships/erdos-170-19-610-certified-proofs) — Open Erdős problems (`#128`, `#170`, `#19`, `#610`)
+  - [idirectships/quantum-mub10-ame84-and-borsuk4](https://github.com/idirectships/quantum-mub10-ame84-and-borsuk4) — Discrete geometry (Borsuk $d=4,5,6$), quantum information (`AME(8,4)`, $\mathbb{C}^{10}$ MUBs), and $\mathrm{CAT}(0)$ tensor rank
+  - [idirectships/spectral-graph-and-simplicial-theorems](https://github.com/idirectships/spectral-graph-and-simplicial-theorems) — Spectral graph, simplicial, and Steklov theorems

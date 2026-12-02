@@ -1,0 +1,34 @@
+# Certified General Relativity: Six Black-Hole Pillars and Nine Cross-Theorem Fusions
+
+> Fifteen Zenodo-archived mathematical general relativity manuscripts with exact rational/dyadic-interval Python verifiers (11 pure-stdlib `-I -S`, 4 SymPy/NumPy) and 8 Lean 4.33.1 formalizations (0 sorry, standard axioms only).
+
+## Quick Facts
+- Author: Drew Garman <dru@drewgarman.dev>
+- Repository: https://github.com/idirectships/general-relativity-black-hole-theorems
+- MSC2020: 83C57, 83C75, 83C05, 34L15, 68V20
+- Core Pillars (6):
+  1. Kerr spin-2 Teukolsky-Starobinsky infimum enclosure 150.5725059 < b_* < 150.5725061 (13 Lean 4.33.1 modules, DOI: 10.5281/zenodo.24669305).
+  2. Multi-horizon charged Penrose inequality b_N = (2*sqrt(N)-1)/N (Lean 4.33.1 + SymPy, DOI: 10.5281/zenodo.24678340).
+  3. Strong Cosmic Censorship on near-extremal RNdS via 2^-120 dyadic QNM enclosure (Lean 4.33.1 + stdlib Python, DOI: 10.5281/zenodo.24678343).
+  4. Kerr-Newman Weak Cosmic Censorship sharp Sorce-Wald constant C_* = sqrt(81 + 21*sqrt(21))/320 (82 SymPy checks, DOI: 10.5281/zenodo.24678344).
+  5. Schwarzschild-de Sitter near-Nariai quadrupole QNM gap < 2^-32 (stdlib Python, DOI: 10.5281/zenodo.24678345).
+  6. Bartnik quasi-local mass dipole sandwich beating Miao by R*b^2/18 (DOI: 10.5281/zenodo.24678348).
+- Cross-Theorem Fusions (9): 4D & 5D charged Bartnik sandwiches (#7, #11), 5D Myers-Perry WCC (#8), rotating KdS dipole & spin-s QNM hierarchies (#9, #14), KNdS beta=1/2 dipole crossing (#10), higher-dimensional multi-horizon charged Penrose b_{N,n} = (2s-1)/s^2 (#12), and RNdS coupled Phi_+/- QNM hierarchies across l=2,3,4 (#13, #15).
+- Honest Scope Boundaries: QNM enclosures certify isolated modes on explicit closed boxes (global spectral gaps remain open where stated); Bartnik upper bounds state explicit analytic hypotheses (U1)/(U2)/(L1); Kerr Lean formalization parameterizes 4 textbook Sturm-Liouville hypotheses in AngularSpectrum.
+- One-Command Verification: `bash verify_all.sh`
+
+## Key Files & Directories
+- `README.md`: Human verification matrix, theorem summaries, DOIs, and interlock architecture.
+- `verify_all.sh`: Runs all 15 Python verifiers.
+- `pillars/`: Six core black-hole theorem bundles (`01` through `06`).
+- `fusions/`: Nine cross-theorem fusion bundles (`07` through `15`).
+- `CITATION.cff`: Machine-readable citation metadata.
+
+## Related Repositories & Contact
+- 2027 Lean 4 Preprints Hub: https://github.com/idirectships/beaconlight-lean4-preprints-2027
+- Solved Conjectures Monorepo: https://github.com/idirectships/solved-conjectures
+- Alan Lew Conjecture 1.5: https://github.com/idirectships/alan-lew-conjecture-1-5
+- Erdős Certified Proofs (#128, #170, #19, #610): https://github.com/idirectships/erdos-170-19-610-certified-proofs
+- Quantum Information & Discrete Geometry: https://github.com/idirectships/quantum-mub10-ame84-and-borsuk4
+- Spectral Graph & Simplicial Theorems: https://github.com/idirectships/spectral-graph-and-simplicial-theorems
+- Independent Validation / Peer Review: https://github.com/idirectships/general-relativity-black-hole-theorems/issues or dru@drewgarman.dev
