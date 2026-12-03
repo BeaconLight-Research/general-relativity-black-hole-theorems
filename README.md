@@ -14,7 +14,7 @@ Ordered from fastest to audit up to full multi-module Lean 4 + dyadic-interval e
 
 | # | Paper | Difficulty | Parts Completed | Verification Coverage | Verification Method | Est. Human Audit | Zenodo DOI |
 |---|---|---|---|---|---|---|---|
-| 6 | [Bartnik Quasi-Local Mass](pillars/06-bartnik-dipole-mass/) | Medium | Full dipole sandwich (beats Miao by $Rb^2/18$) | `Exact Verifier (Python/C++) + LaTeX PDF (No Lean 4)` | Rational algebra + NumPy RK4 (`python3 -B`) | ~15 min | [24678348](https://doi.org/10.5281/zenodo.24678348) |
+| 6 | [Bartnik Quasi-Local Mass](pillars/06-bartnik-dipole-mass/) | Medium | Full dipole sandwich (improves Miao's upper bound by $Rb^2/18$) | `Exact Verifier (Python/C++) + LaTeX PDF (No Lean 4)` | Rational algebra + NumPy RK4 (`python3 -B`) | ~15 min | [24678348](https://doi.org/10.5281/zenodo.24678348) |
 | 7 | [Charged Bartnik Dipole](fusions/07-charged-bartnik-dipole/) | Medium | Full charged dipole sandwich | `Exact Verifier (Python/C++) + LaTeX PDF (No Lean 4)` | Exact stdlib (`python3 -I -S`) | ~15 min | [24679332](https://doi.org/10.5281/zenodo.24679332) |
 | 11 | [5D Charged Bartnik Sandwich](fusions/11-5d-charged-bartnik/) | Medium | Exact 5D dipole–quadrupole sandwich & $2/(2-q)$ amplification | `Lean 4 + Exact Verifier + LaTeX PDF` | Lean 4.33.1 (`0 sorry · 0 native_decide`) + `python3 -I -S` (AST-gated) | ~15 min | [24692907](https://doi.org/10.5281/zenodo.24692907) |
 | 2 | [Charged Penrose Inequality](pillars/02-penrose-charged-multi-horizon/) | Medium-High | Exact multi-horizon bound $b_N$ + $N=2$ witness | `Lean 4 + Exact Verifier + LaTeX PDF` | Lean 4.33.1 (`leanchecker`) + SymPy | ~20 min | [24678340](https://doi.org/10.5281/zenodo.24678340) |
